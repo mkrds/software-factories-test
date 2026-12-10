@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { cn } from "~/lib/utils";
 import { UserRole } from "~/db/schema";
 import { UserAvatar } from "~/components/user-avatar";
+// PROTOTYPE — throwaway notification feed variants
+import { useSidebarNotificationSlots } from "~/components/notifications-prototype/variants";
 import {
   BookOpen,
   ChartColumn,
@@ -119,6 +121,7 @@ export function Sidebar({
   isTeamAdmin = false,
 }: SidebarProps) {
   const currentUserRole = currentUser?.role ?? null;
+  const slots = useSidebarNotificationSlots();
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -136,13 +139,15 @@ export function Sidebar({
 
   return (
     <aside className="flex h-screen w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
-      <div className="flex h-14 items-center border-b border-sidebar-border px-4">
+      <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
         <NavLink to="/" className="text-lg font-bold tracking-tight">
           Cadence
         </NavLink>
+        {slots.header}
       </div>
 
       <nav className="flex-1 space-y-1 p-3">
+        {slots.navTop}
         {navItems
           .filter((item) => isVisible(item, currentUserRole))
           .map((item) => (
@@ -179,6 +184,8 @@ export function Sidebar({
           </NavLink>
         )}
       </nav>
+
+      {slots.section}
 
       {recentCourses.length > 0 && (
         <div className="border-t border-sidebar-border p-3">
